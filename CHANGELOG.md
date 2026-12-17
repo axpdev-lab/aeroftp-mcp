@@ -2,6 +2,17 @@
 
 All notable changes to the AeroFTP MCP Server extension will be documented in this file.
 
+## [1.6.4] - 2026-12-17
+
+### Cleanup of abandoned B2 uploads and preview-bound sync (AeroFTP CLI v4.2.9)
+
+Thin registration wrapper, no extension source changes. The CLI surface remains 78 tools, 40 primary operations plus 38 aliases, verified against `mcp_tools_total` in the AeroFTP 4.2.9 command inventory.
+
+- **Cleanup on Backblaze B2:** `aeroftp_cleanup` (and `remote_cleanup`) takes `min_age_hours` (default 24). On B2 it lists, and with `dry_run` false cancels, unfinished large-file uploads at least that old; uploads with an unknown start time are reported and never cancelled.
+- **Preview-bound sync:** an `aeroftp_sync_tree` apply runs only what its preview showed, and is refused when the folder, server, login or encrypted-folder binding changed after the dry run. The dry run returns `preview_applicable` and `preview_notice`.
+- **Encrypted folders:** a pooled connection with an encrypted-folder overlay reports in the `aeroftp://connections` resource, as `crypt_notice`, the names in its folder that do not decrypt.
+- **Advertised CLI floor:** 4.2.9+ supplies these behaviors. Existing tool names and the tool count are unchanged.
+
 ## [1.6.3] - 2026-11-24
 
 ### A dead transport drops the pooled session (AeroFTP CLI v4.2.8)

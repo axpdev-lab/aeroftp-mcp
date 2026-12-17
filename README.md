@@ -2,7 +2,7 @@
 
 [![VS Marketplace](https://vsmarketplacebadges.dev/version-short/axpdev-lab.aeroftp-mcp.svg?label=VS%20Marketplace&color=0078d7)](https://marketplace.visualstudio.com/items?itemName=axpdev-lab.aeroftp-mcp)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
-[![AeroFTP](https://img.shields.io/badge/AeroFTP-v4.2.8%2B-0ea5e9)](https://github.com/axpdev-lab/aeroftp)
+[![AeroFTP](https://img.shields.io/badge/AeroFTP-v4.2.9%2B-0ea5e9)](https://github.com/axpdev-lab/aeroftp)
 
 Configure the [AeroFTP](https://aeroftp.app) MCP server for **Claude Code**, **Claude Desktop**, **Cursor**, and **Windsurf** with one click. Gives your AI assistant access to **78 file management tools** across **8 transport protocols and 26 native cloud integrations**, with real-time progress notifications during uploads, downloads, and tree-level sync.
 
@@ -12,7 +12,7 @@ Starting with AeroFTP **v4.0.0** the underlying transfer engine is a shared, pro
 
 SCP is available as a saved-profile protocol, and an SFTP connection can continue over SCP when the server has no SFTP subsystem. Capability responses describe the selected transport; SCP has its own limits and does not imply SFTP feature parity.
 
-A dead transport drops the pooled session and the call is not replayed. Recursive MCP sync applies sensitive-path policy to descendants and preserves refused subtrees on both sides instead of treating them as deletion candidates. Cloud upload providers own their safe retry budget, avoiding whole-file replay after an uncertain server outcome. Tool names and argument counts are unchanged: **78 tools, 40 primary plus 38 aliases**.
+A sync apply runs only what its preview showed, and is refused when the folder, server, login or encrypted-folder binding changed after the dry run. A dead transport drops the pooled session and the call is not replayed. Recursive MCP sync applies sensitive-path policy to descendants and preserves refused subtrees on both sides instead of treating them as deletion candidates. Cloud upload providers own their safe retry budget, avoiding whole-file replay after an uncertain server outcome. Tool names and argument counts are unchanged: **78 tools, 40 primary plus 38 aliases**.
 
 ## Features
 
@@ -131,7 +131,7 @@ That figure is generated from the binary rather than counted by hand: it is the 
 | `rename` | Rename/move a file or directory |
 | `edit` | Find-and-replace on a remote UTF-8 text file without downloading it: all occurrences by default, or only the first with `first=true`. Bounded to a 10 MB streamed read, and written back temp-then-rename so a failed transfer never leaves the target half-written (AeroFTP v4.1.4+) |
 | `touch` | Create empty file or report exists |
-| `sync_tree` | Bidirectional sync with `plan[]` and per-file `delta_files[]` |
+| `sync_tree` | Bidirectional sync with `plan[]` and per-file `delta_files[]`; an apply runs only what the preview showed |
 | `speed` | Throughput probe (random payload upload + download + SHA-256 integrity) |
 
 ### High (destructive)
@@ -140,7 +140,7 @@ That figure is generated from the binary rather than counted by hand: it is the 
 |------|-------------|
 | `delete` | Delete a single remote file or directory (`dry_run` previews the exact files, dirs and bytes and deletes nothing; `recursive` is opt-in and refuses rather than silently erasing a subtree) |
 | `delete_many` | Batch delete (`dry_run` preview; caps + configurable backoff) |
-| `cleanup` | Sweep orphan `.aerotmp` files (dry-run by default) |
+| `cleanup` | Sweep orphan `.aerotmp` files (dry-run by default); on Backblaze B2 also unfinished large-file uploads older than `min_age_hours` |
 | `remote_versions` | Versioned S3-family only: list, download, restore (server-side copy-forward) and purge a single prior version of an object |
 | `remote_trash` | Versioned S3-family only: browse bucket-wide soft-deleted objects and delete markers under a prefix, undelete (drop a delete marker), and empty the trash with a dry-run preview (never sweeps the live current version) |
 
