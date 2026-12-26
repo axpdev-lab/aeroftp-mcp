@@ -172,4 +172,4 @@ FTP, FTPS, SFTP, WebDAV, S3 (+ Wasabi, Cloudflare R2, DigitalOcean Spaces, Backb
 
 ## License
 
-[GPL-3.0](LICENSE)
+Copyright (c) 2026 axpdev-lab. Released under [GPL-3.0](LICENSE).
