@@ -2,6 +2,19 @@
 
 All notable changes to the AeroFTP MCP Server extension will be documented in this file.
 
+## [1.6.5] - 2026-12-29
+
+### Safer two-way sync and unknown quotas (AeroFTP CLI v4.3.1)
+
+Thin registration wrapper, no extension source changes. The CLI surface remains 78 tools, 40 primary operations plus 38 aliases, verified against `mcp_tools_total` in the AeroFTP 4.3.1 command inventory.
+
+- **Two-way sync:** when the server holds only the beginning of a local file, as an upload that broke off leaves it, the whole local file is kept and the result says so.
+- **Storage quota:** `aeroftp_storage_quota` answers `null`, no longer `0`, for a limit the server does not report. Scripts that read `0` need a change.
+- **Checks:** `aeroftp_check_tree` says how many files it could compare only by size. `aeroftp_dedupe` counts under `skipped` the files left out for their size.
+- **Vault errors:** a server that cannot open the vault no longer suggests a master password when the vault has none. On Linux it names the desktop session variables to pass to the server.
+- **Windows:** use 4.3.1, not 4.3.0, where the desktop app closes when AeroAgent is opened.
+- **Advertised CLI floor:** 4.3.1+. Tool names and the tool count are unchanged.
+
 ## [1.6.4] - 2026-12-17
 
 ### Cleanup of abandoned B2 uploads and preview-bound sync (AeroFTP CLI v4.2.9)
